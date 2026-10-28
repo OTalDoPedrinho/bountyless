@@ -1,18 +1,20 @@
 [gd_scene format=3 uid="uid://dnogk2fox8gc0"]
 
-[ext_resource type="Script" uid="uid://dxubpu3ofp2g8" path="res://scripts/base.gd" id="1_bi5hp"]
-[ext_resource type="PackedScene" uid="uid://bix2qhudm7iyt" path="res://cenas/player_bullet.tscn" id="2_rs6kx"]
+[ext_resource type="Script" uid="uid://buwf6giu0cjbf" path="res://scripts/base_class.gd" id="1_lle3f"]
+[ext_resource type="Texture2D" uid="uid://b8wsr0s4dy21" path="res://arte/sprites/BaseShip.png" id="2_bi5hp"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
 
-[node name="Base" type="Area2D" unique_id=1365337900]
-script = ExtResource("1_bi5hp")
+[node name="Base" type="StaticBody2D" unique_id=660758083 groups=["towers"]]
+input_pickable = true
+script = ExtResource("1_lle3f")
+hp_max = 750
 rng = 50
 damage = 10
 cooldown = 0.2
+is_shooter = true
 is_base = true
-b_scene = ExtResource("2_rs6kx")
-metadata/_custom_type_script = "uid://dxubpu3ofp2g8"
+metadata/_custom_type_script = "uid://buwf6giu0cjbf"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=290116884]
 shape = SubResource("CircleShape2D_g4v7s")
@@ -20,3 +22,14 @@ shape = SubResource("CircleShape2D_g4v7s")
 [node name="Cooldown" type="Timer" parent="." unique_id=352585119]
 one_shot = true
 autostart = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=784632122]
+texture = ExtResource("2_bi5hp")
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=1885756803]
+visible = false
+offset_left = -19.0
+offset_top = 18.0
+offset_right = 19.0
+offset_bottom = 22.0
+show_percentage = false

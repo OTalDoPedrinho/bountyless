@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://rusc70iugq43"]
+
+[ext_resource type="Script" uid="uid://ddin35i1mc7cr" path="res://scripts/bullet_fisher.gd" id="1_a25ce"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g4v7s"]
+radius = 2.0
+height = 18.0
+
+[node name="FisherBullet" type="CharacterBody2D" unique_id=195020646]
+script = ExtResource("1_a25ce")
+metadata/_custom_type_script = "uid://ddin35i1mc7cr"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1320879427]
+modulate = Color(1, 0, 0, 1)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_g4v7s")

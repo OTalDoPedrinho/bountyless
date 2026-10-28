@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bix2qhudm7iyt"]
+
+[ext_resource type="Script" uid="uid://cf2r74hyuse8h" path="res://scripts/bullet_player.gd" id="1_ffpgs"]
+[ext_resource type="Texture2D" uid="uid://c16ml1mxmsl34" path="res://arte/sprites/Bullet.png" id="2_yqpwf"]
+[ext_resource type="AudioStream" uid="uid://dcwlvyhpwkwr7" path="res://arte/som/sfx/laserShoot.wav" id="3_j33as"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 28.284271
+
+[node name="PlayerBullet" type="CharacterBody2D" unique_id=1838591446]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_ffpgs")
+speed = 50
+metadata/_custom_type_script = "uid://cf2r74hyuse8h"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1773600515]
+rotation = 1.5707964
+scale = Vector2(0.25, 0.25)
+shape = SubResource("CircleShape2D_g4v7s")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=951627936]
+texture = ExtResource("2_yqpwf")
+
+[node name="LaserShoot" type="AudioStreamPlayer" parent="." unique_id=554104124]
+stream = ExtResource("3_j33as")
+bus = &"SFX"

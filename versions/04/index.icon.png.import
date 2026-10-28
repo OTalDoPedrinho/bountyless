@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cb6vym5g14cj0"
-path="res://.godot/imported/SalmonSushi.png-ce3889e3cdb57b62da05537417f11a98.ctex"
+uid="uid://ujedbbtnu0lb"
+path="res://.godot/imported/index.icon.png-fa440f1f35a15720077b78aac813f014.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://arte/sprites/SalmonSushi.png"
-dest_files=["res://.godot/imported/SalmonSushi.png-ce3889e3cdb57b62da05537417f11a98.ctex"]
+source_file="res://versions/04/index.icon.png"
+dest_files=["res://.godot/imported/index.icon.png-fa440f1f35a15720077b78aac813f014.ctex"]
 
 [params]
 

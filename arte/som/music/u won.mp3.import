@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://otexaksylgo2"
+path="res://.godot/imported/u won.mp3-231e4e8ab7ec5ff987d3f03a58fe5d98.mp3str"
+
+[deps]
+
+source_file="res://arte/som/music/u won.mp3"
+dest_files=["res://.godot/imported/u won.mp3-231e4e8ab7ec5ff987d3f03a58fe5d98.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

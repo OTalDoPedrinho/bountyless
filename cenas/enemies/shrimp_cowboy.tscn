@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://by0jsup87btl3"]
+
+[ext_resource type="Script" uid="uid://dyjt6i2nln1xv" path="res://scripts/enemy_class.gd" id="1_sy64a"]
+[ext_resource type="Texture2D" uid="uid://ui8lrh3pujuy" path="res://arte/sprites/ShrimpCowboy.png" id="2_sy64a"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+
+[node name="ShrimpCowboy" type="CharacterBody2D" unique_id=492118601]
+script = ExtResource("1_sy64a")
+hp_max = 500
+drop = 100
+speed = 25
+rng = 150
+damage = 2
+cooldown = 0.075
+is_shooter = true
+metadata/_custom_type_script = "uid://dyjt6i2nln1xv"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=671008085]
+shape = SubResource("CircleShape2D_g4v7s")
+
+[node name="Cooldown" type="Timer" parent="." unique_id=137510678]
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=62535382]
+visible = false
+offset_left = -19.0
+offset_top = 11.0
+offset_right = 19.0
+offset_bottom = 15.0
+show_percentage = false
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1500204391]
+texture = ExtResource("2_sy64a")

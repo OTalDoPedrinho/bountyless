@@ -1,37 +1,81 @@
-[gd_scene format=3 uid="uid://cefhp5035xijj"]
+[gd_scene format=4 uid="uid://cefhp5035xijj"]
 
 [ext_resource type="PackedScene" uid="uid://dnogk2fox8gc0" path="res://cenas/towers/base.tscn" id="1_2rcqm"]
 [ext_resource type="Script" uid="uid://nnj5ieay1hkt" path="res://scripts/battleground.gd" id="1_mdgkb"]
 [ext_resource type="PackedScene" uid="uid://cw85r0yffe4v7" path="res://cenas/enemies/sharkman.tscn" id="2_vhvkp"]
+[ext_resource type="PackedScene" uid="uid://8sxq4pwq68ql" path="res://cenas/enemies/marine.tscn" id="3_jege1"]
+[ext_resource type="PackedScene" uid="uid://b4eyt5u3el44l" path="res://cenas/enemies/fisher.tscn" id="4_6dgye"]
+[ext_resource type="PackedScene" uid="uid://cj2mqvdhp5bac" path="res://cenas/enemies/pirate.tscn" id="5_nc31v"]
+[ext_resource type="Texture2D" uid="uid://dapfcks25fssc" path="res://arte/sprites/SeaTile.png" id="6_dbtwh"]
+[ext_resource type="Script" uid="uid://c5qs68vutwlwg" path="res://scripts/game_over.gd" id="6_qoxyk"]
+[ext_resource type="Texture2D" uid="uid://brx8c2sbpr17q" path="res://arte/sprites/Cannon.png" id="7_qby8e"]
+[ext_resource type="Texture2D" uid="uid://k5b7wj8gut4m" path="res://arte/sprites/Shooter.png" id="8_dbtwh"]
+[ext_resource type="Texture2D" uid="uid://cq7qxaeaaqqad" path="res://arte/sprites/Trap.png" id="9_5nt87"]
+[ext_resource type="FontFile" uid="uid://brprar8fgqyec" path="res://arte/TradeWinds-Regular.ttf" id="12_5nt87"]
+[ext_resource type="Texture2D" uid="uid://b44bboenjhnj1" path="res://arte/sprites/Placeable.png" id="13_5nt87"]
+[ext_resource type="AudioStream" uid="uid://b62my0fucipu4" path="res://arte/som/music/u lost.mp3" id="14_0i3u6"]
+[ext_resource type="AudioStream" uid="uid://otexaksylgo2" path="res://arte/som/music/u won.mp3" id="14_w7hyv"]
+[ext_resource type="AudioStream" uid="uid://df8lo3hn6t62u" path="res://arte/som/music/Distortion.mp3" id="15_0i3u6"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5nt87"]
+resource_name = "SeaTile"
+texture = ExtResource("6_dbtwh")
+texture_region_size = Vector2i(32, 32)
+0:0/animation_columns = 10
+0:0/animation_speed = 5.0
+0:0/animation_frame_0/duration = 1.0
+0:0/animation_frame_1/duration = 1.0
+0:0/animation_frame_2/duration = 1.0
+0:0/animation_frame_3/duration = 1.0
+0:0/animation_frame_4/duration = 1.0
+0:0/animation_frame_5/duration = 1.0
+0:0/animation_frame_6/duration = 1.0
+0:0/animation_frame_7/duration = 1.0
+0:0/animation_frame_8/duration = 1.0
+0:0/animation_frame_9/duration = 1.0
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_g4v7s"]
+tile_size = Vector2i(32, 32)
+sources/1 = SubResource("TileSetAtlasSource_5nt87")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_idcjf"]
+texture = ExtResource("13_5nt87")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_yf5fn"]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetAtlasSource_idcjf")
 
 [node name="Battleground" type="Node2D" unique_id=738714584]
 script = ExtResource("1_mdgkb")
-enemies = Array[PackedScene]([ExtResource("2_vhvkp")])
+enemies = Array[PackedScene]([ExtResource("2_vhvkp"), ExtResource("2_vhvkp"), ExtResource("3_jege1"), ExtResource("3_jege1"), ExtResource("3_jege1"), ExtResource("4_6dgye"), ExtResource("4_6dgye"), ExtResource("4_6dgye"), ExtResource("5_nc31v"), ExtResource("5_nc31v")])
+
+[node name="Sea" type="TileMapLayer" parent="." unique_id=1991588885]
+tile_map_data = PackedByteArray("AAAAAAAAAQAAAAAAAAAAAAEAAQAAAAAAAAAAAAIAAQAAAAAAAAAAAAMAAQAAAAAAAAAAAAQAAQAAAAAAAAAAAAUAAQAAAAAAAAAAAAYAAQAAAAAAAAAAAAcAAQAAAAAAAAAAAAgAAQAAAAAAAAAAAAkAAQAAAAAAAAAAAAoAAQAAAAAAAAABAAAAAQAAAAAAAAABAAEAAQAAAAAAAAABAAIAAQAAAAAAAAABAAMAAQAAAAAAAAABAAQAAQAAAAAAAAABAAUAAQAAAAAAAAABAAYAAQAAAAAAAAABAAcAAQAAAAAAAAABAAgAAQAAAAAAAAABAAkAAQAAAAAAAAABAAoAAQAAAAAAAAACAAAAAQAAAAAAAAACAAEAAQAAAAAAAAACAAIAAQAAAAAAAAACAAMAAQAAAAAAAAACAAQAAQAAAAAAAAACAAUAAQAAAAAAAAACAAYAAQAAAAAAAAACAAcAAQAAAAAAAAACAAgAAQAAAAAAAAACAAkAAQAAAAAAAAACAAoAAQAAAAAAAAADAAAAAQAAAAAAAAADAAEAAQAAAAAAAAADAAIAAQAAAAAAAAADAAMAAQAAAAAAAAADAAQAAQAAAAAAAAADAAUAAQAAAAAAAAADAAYAAQAAAAAAAAADAAcAAQAAAAAAAAADAAgAAQAAAAAAAAADAAkAAQAAAAAAAAADAAoAAQAAAAAAAAAEAAAAAQAAAAAAAAAEAAEAAQAAAAAAAAAEAAIAAQAAAAAAAAAEAAMAAQAAAAAAAAAEAAQAAQAAAAAAAAAEAAUAAQAAAAAAAAAEAAYAAQAAAAAAAAAEAAcAAQAAAAAAAAAEAAgAAQAAAAAAAAAEAAkAAQAAAAAAAAAEAAoAAQAAAAAAAAAFAAAAAQAAAAAAAAAFAAEAAQAAAAAAAAAFAAIAAQAAAAAAAAAFAAMAAQAAAAAAAAAFAAQAAQAAAAAAAAAFAAUAAQAAAAAAAAAFAAYAAQAAAAAAAAAFAAcAAQAAAAAAAAAFAAgAAQAAAAAAAAAFAAkAAQAAAAAAAAAFAAoAAQAAAAAAAAAGAAAAAQAAAAAAAAAGAAEAAQAAAAAAAAAGAAIAAQAAAAAAAAAGAAMAAQAAAAAAAAAGAAQAAQAAAAAAAAAGAAUAAQAAAAAAAAAGAAYAAQAAAAAAAAAGAAcAAQAAAAAAAAAGAAgAAQAAAAAAAAAGAAkAAQAAAAAAAAAGAAoAAQAAAAAAAAAHAAAAAQAAAAAAAAAHAAEAAQAAAAAAAAAHAAIAAQAAAAAAAAAHAAMAAQAAAAAAAAAHAAQAAQAAAAAAAAAHAAUAAQAAAAAAAAAHAAYAAQAAAAAAAAAHAAcAAQAAAAAAAAAHAAgAAQAAAAAAAAAHAAkAAQAAAAAAAAAHAAoAAQAAAAAAAAAIAAAAAQAAAAAAAAAIAAEAAQAAAAAAAAAIAAIAAQAAAAAAAAAIAAMAAQAAAAAAAAAIAAQAAQAAAAAAAAAIAAUAAQAAAAAAAAAIAAYAAQAAAAAAAAAIAAcAAQAAAAAAAAAIAAgAAQAAAAAAAAAIAAkAAQAAAAAAAAAIAAoAAQAAAAAAAAAJAAAAAQAAAAAAAAAJAAEAAQAAAAAAAAAJAAIAAQAAAAAAAAAJAAMAAQAAAAAAAAAJAAQAAQAAAAAAAAAJAAUAAQAAAAAAAAAJAAYAAQAAAAAAAAAJAAcAAQAAAAAAAAAJAAgAAQAAAAAAAAAJAAkAAQAAAAAAAAAJAAoAAQAAAAAAAAAKAAAAAQAAAAAAAAAKAAEAAQAAAAAAAAAKAAIAAQAAAAAAAAAKAAMAAQAAAAAAAAAKAAQAAQAAAAAAAAAKAAUAAQAAAAAAAAAKAAYAAQAAAAAAAAAKAAcAAQAAAAAAAAAKAAgAAQAAAAAAAAAKAAkAAQAAAAAAAAAKAAoAAQAAAAAAAAALAAAAAQAAAAAAAAALAAEAAQAAAAAAAAALAAIAAQAAAAAAAAALAAMAAQAAAAAAAAALAAQAAQAAAAAAAAALAAUAAQAAAAAAAAALAAYAAQAAAAAAAAALAAcAAQAAAAAAAAALAAgAAQAAAAAAAAALAAkAAQAAAAAAAAALAAoAAQAAAAAAAAAMAAAAAQAAAAAAAAAMAAEAAQAAAAAAAAAMAAIAAQAAAAAAAAAMAAMAAQAAAAAAAAAMAAQAAQAAAAAAAAAMAAUAAQAAAAAAAAAMAAYAAQAAAAAAAAAMAAcAAQAAAAAAAAAMAAgAAQAAAAAAAAAMAAkAAQAAAAAAAAAMAAoAAQAAAAAAAAANAAAAAQAAAAAAAAANAAEAAQAAAAAAAAANAAIAAQAAAAAAAAANAAMAAQAAAAAAAAANAAQAAQAAAAAAAAANAAUAAQAAAAAAAAANAAYAAQAAAAAAAAANAAcAAQAAAAAAAAANAAgAAQAAAAAAAAANAAkAAQAAAAAAAAANAAoAAQAAAAAAAAAOAAAAAQAAAAAAAAAOAAEAAQAAAAAAAAAOAAIAAQAAAAAAAAAOAAMAAQAAAAAAAAAOAAQAAQAAAAAAAAAOAAUAAQAAAAAAAAAOAAYAAQAAAAAAAAAOAAcAAQAAAAAAAAAOAAgAAQAAAAAAAAAOAAkAAQAAAAAAAAAOAAoAAQAAAAAAAAAPAAAAAQAAAAAAAAAPAAEAAQAAAAAAAAAPAAIAAQAAAAAAAAAPAAMAAQAAAAAAAAAPAAQAAQAAAAAAAAAPAAUAAQAAAAAAAAAPAAYAAQAAAAAAAAAPAAcAAQAAAAAAAAAPAAgAAQAAAAAAAAAPAAkAAQAAAAAAAAAPAAoAAQAAAAAAAAAQAAAAAQAAAAAAAAAQAAEAAQAAAAAAAAAQAAIAAQAAAAAAAAAQAAMAAQAAAAAAAAAQAAQAAQAAAAAAAAAQAAUAAQAAAAAAAAAQAAYAAQAAAAAAAAAQAAcAAQAAAAAAAAAQAAgAAQAAAAAAAAAQAAkAAQAAAAAAAAAQAAoAAQAAAAAAAAARAAAAAQAAAAAAAAARAAEAAQAAAAAAAAARAAIAAQAAAAAAAAARAAMAAQAAAAAAAAARAAQAAQAAAAAAAAARAAUAAQAAAAAAAAARAAYAAQAAAAAAAAARAAcAAQAAAAAAAAARAAgAAQAAAAAAAAARAAkAAQAAAAAAAAARAAoAAQAAAAAAAAASAAAAAQAAAAAAAAASAAEAAQAAAAAAAAASAAIAAQAAAAAAAAASAAMAAQAAAAAAAAASAAQAAQAAAAAAAAASAAUAAQAAAAAAAAASAAYAAQAAAAAAAAASAAcAAQAAAAAAAAASAAgAAQAAAAAAAAASAAkAAQAAAAAAAAASAAoAAQAAAAAAAAATAAAAAQAAAAAAAAATAAEAAQAAAAAAAAATAAIAAQAAAAAAAAATAAMAAQAAAAAAAAATAAQAAQAAAAAAAAATAAUAAQAAAAAAAAATAAYAAQAAAAAAAAATAAcAAQAAAAAAAAATAAgAAQAAAAAAAAATAAkAAQAAAAAAAAATAAoAAQAAAAAAAAAAAAsAAQAAAAAAAAABAAsAAQAAAAAAAAACAAsAAQAAAAAAAAADAAsAAQAAAAAAAAAEAAsAAQAAAAAAAAAFAAsAAQAAAAAAAAAGAAsAAQAAAAAAAAAHAAsAAQAAAAAAAAAIAAsAAQAAAAAAAAAJAAsAAQAAAAAAAAAKAAsAAQAAAAAAAAALAAsAAQAAAAAAAAAMAAsAAQAAAAAAAAANAAsAAQAAAAAAAAAOAAsAAQAAAAAAAAAPAAsAAQAAAAAAAAAQAAsAAQAAAAAAAAARAAsAAQAAAAAAAAASAAsAAQAAAAAAAAATAAsAAQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Placeable" type="TileMapLayer" parent="." unique_id=221860613]
+tile_map_data = PackedByteArray("AAAJAAYAAAAAAAAAAAAKAAYAAAAAAAAAAAAJAAUAAAAAAAAAAAAKAAUAAAAAAAAAAAAIAAUAAAAAAAAAAAAIAAYAAAAAAAAAAAAJAAcAAAAAAAAAAAAKAAcAAAAAAAAAAAAIAAcAAAAAAAAAAAALAAcAAAAAAAAAAAALAAYAAAAAAAAAAAALAAUAAAAAAAAAAAAIAAQAAAAAAAAAAAAJAAQAAAAAAAAAAAAKAAQAAAAAAAAAAAALAAQAAAAAAAAAAAAMAAcAAAAAAAAAAAANAAcAAAAAAAAAAAANAAgAAAAAAAAAAAAMAAYAAAAAAAAAAAANAAYAAAAAAAAAAAAMAAUAAAAAAAAAAAANAAUAAAAAAAAAAAAMAAQAAAAAAAAAAAANAAQAAAAAAAAAAAAMAAMAAAAAAAAAAAAKAAMAAAAAAAAAAAALAAMAAAAAAAAAAAAJAAMAAAAAAAAAAAAHAAQAAAAAAAAAAAAHAAUAAAAAAAAAAAAHAAYAAAAAAAAAAAAHAAcAAAAAAAAAAAAHAAgAAAAAAAAAAAAIAAgAAAAAAAAAAAAJAAgAAAAAAAAAAAAKAAgAAAAAAAAAAAALAAgAAAAAAAAAAAAMAAgAAAAAAAAAAAAJAAIAAAAAAAAAAAAKAAIAAAAAAAAAAAALAAIAAAAAAAAAAAAIAAMAAAAAAAAAAAAGAAYAAAAAAAAAAAAGAAUAAAAAAAAAAAAOAAYAAAAAAAAAAAAOAAUAAAAAAAAAAAAIAAkAAAAAAAAAAAAJAAkAAAAAAAAAAAAKAAkAAAAAAAAAAAAMAAkAAAAAAAAAAAALAAkAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="Base" parent="." unique_id=1964305979 instance=ExtResource("1_2rcqm")]
+position = Vector2(320, 192)
 
 [node name="SpawnTimer" type="Timer" parent="." unique_id=2058569243]
 wait_time = 2.0
 autostart = true
 
-[node name="Base" parent="." unique_id=1365337900 instance=ExtResource("1_2rcqm")]
-position = Vector2(320, 180)
-hp = 150
-
 [node name="RunButton" type="Button" parent="." unique_id=1266204502]
-offset_left = 247.0
-offset_top = 275.0
-offset_right = 403.0
-offset_bottom = 342.0
+offset_left = 479.0
+offset_top = 286.0
+offset_right = 636.0
+offset_bottom = 353.0
 text = "RUN"
-
-[node name="MenuButton" type="MenuButton" parent="." unique_id=74946483]
-offset_left = 512.0
-offset_top = 3.0
-offset_right = 637.0
-offset_bottom = 11.0
-text = "TOWERS"
-item_count = 1
-popup/item_0/text = "pinto"
-popup/item_0/id = 0
 
 [node name="GoldLabel" type="Label" parent="." unique_id=2002438521]
 offset_left = 3.0
@@ -47,3 +91,154 @@ offset_right = 361.0
 offset_bottom = 27.0
 text = "Wave #1"
 horizontal_alignment = 1
+
+[node name="CannonGhost" type="Sprite2D" parent="." unique_id=1998072470]
+visible = false
+modulate = Color(1, 1, 1, 0.78431374)
+position = Vector2(477, 135)
+texture = ExtResource("7_qby8e")
+
+[node name="ShooterGhost" type="Sprite2D" parent="." unique_id=1093128696]
+visible = false
+modulate = Color(1, 1, 1, 0.78431374)
+position = Vector2(477, 135)
+texture = ExtResource("8_dbtwh")
+
+[node name="TrapGhost" type="Sprite2D" parent="." unique_id=94849070]
+visible = false
+modulate = Color(1, 1, 1, 0.78431374)
+position = Vector2(477, 135)
+texture = ExtResource("9_5nt87")
+
+[node name="Towers" type="VBoxContainer" parent="." unique_id=708058495]
+offset_left = 477.0
+offset_top = 3.0
+offset_right = 637.0
+offset_bottom = 166.0
+
+[node name="Label" type="Label" parent="Towers" unique_id=1649964515]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("12_5nt87")
+theme_override_font_sizes/font_size = 24
+text = "TOWERS"
+horizontal_alignment = 1
+
+[node name="CannonButton" type="Button" parent="Towers" unique_id=649294554]
+layout_mode = 2
+text = "CANNON - 20"
+
+[node name="ShooterButton" type="Button" parent="Towers" unique_id=1117125827]
+layout_mode = 2
+text = "SHOOTER - 10"
+
+[node name="TrapButton" type="Button" parent="Towers" unique_id=2082657641]
+layout_mode = 2
+text = "TRAP - 5"
+
+[node name="GameOver" type="ColorRect" parent="." unique_id=1977514752]
+modulate = Color(1, 1, 1, 0)
+offset_left = 120.0
+offset_top = 80.0
+offset_right = 520.0
+offset_bottom = 247.0
+mouse_filter = 1
+color = Color(0, 0, 0, 0.78431374)
+script = ExtResource("6_qoxyk")
+
+[node name="Label" type="Label" parent="GameOver" unique_id=2006127189]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -138.0
+offset_top = 3.0
+offset_right = 138.0
+offset_bottom = 70.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("12_5nt87")
+theme_override_font_sizes/font_size = 48
+text = "GAME OVER"
+
+[node name="Button" type="Button" parent="GameOver" unique_id=1319886359]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -66.5
+offset_top = -50.0
+offset_right = 66.5
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 1
+theme_override_font_sizes/font_size = 24
+disabled = true
+text = "TRY AGAIN"
+
+[node name="ULost" type="AudioStreamPlayer" parent="GameOver" unique_id=801381407]
+stream = ExtResource("14_0i3u6")
+volume_db = -15.0
+bus = &"SFX"
+parameters/looping = true
+
+[node name="EndGame" type="ColorRect" parent="." unique_id=285769731]
+visible = false
+offset_left = 120.0
+offset_top = 57.0
+offset_right = 520.0
+offset_bottom = 281.0
+mouse_filter = 1
+color = Color(0, 0, 0, 0.78431374)
+script = ExtResource("6_qoxyk")
+
+[node name="UWon" type="AudioStreamPlayer" parent="EndGame" unique_id=1020905428]
+stream = ExtResource("14_w7hyv")
+volume_db = -10.0
+parameters/looping = true
+
+[node name="Label" type="Label" parent="EndGame" unique_id=1868669836]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -138.0
+offset_top = 3.0
+offset_right = 138.0
+offset_bottom = 70.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("12_5nt87")
+theme_override_font_sizes/font_size = 48
+text = "CONGRATS!!!
+YOU WON"
+horizontal_alignment = 1
+
+[node name="MainMenu" type="Button" parent="EndGame" unique_id=542683279]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -66.5
+offset_top = -50.0
+offset_right = 66.5
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 1
+theme_override_font_sizes/font_size = 24
+text = "MAIN MENU
+"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=450442541]
+stream = ExtResource("15_0i3u6")
+autoplay = true
+parameters/looping = true
+
+[connection signal="pressed" from="Towers/CannonButton" to="." method="_on_cannon_button_pressed"]
+[connection signal="pressed" from="Towers/ShooterButton" to="." method="_on_shooter_button_pressed"]
+[connection signal="pressed" from="Towers/TrapButton" to="." method="_on_trap_button_pressed"]
+[connection signal="pressed" from="GameOver/Button" to="GameOver" method="_on_button_pressed"]
+[connection signal="pressed" from="EndGame/MainMenu" to="." method="_on_main_menu_pressed"]

@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://spgsijg3tpfm"]
+
+[ext_resource type="Script" uid="uid://bi04l75nasgkq" path="res://scripts/tower_class.gd" id="1_3nmde"]
+[ext_resource type="Texture2D" uid="uid://k5b7wj8gut4m" path="res://arte/sprites/Shooter.png" id="2_kmd3o"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+
+[node name="Shooter" type="StaticBody2D" unique_id=319164965 groups=["towers"]]
+input_pickable = true
+script = ExtResource("1_3nmde")
+hp_max = 120
+cost = 20
+rng = 100
+damage = 15
+cooldown = 0.4
+is_shooter = true
+metadata/_custom_type_script = "uid://bi04l75nasgkq"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1072708861]
+shape = SubResource("CircleShape2D_g4v7s")
+
+[node name="Cooldown" type="Timer" parent="." unique_id=1829780710]
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=706035535]
+visible = false
+offset_left = -19.0
+offset_top = 11.0
+offset_right = 19.0
+offset_bottom = 15.0
+show_percentage = false
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=215374154]
+texture = ExtResource("2_kmd3o")

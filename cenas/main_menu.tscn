@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://bvfpi2goiruio"]
+
+[ext_resource type="Script" uid="uid://hpx4ix4g8p4h" path="res://scripts/main_menu.gd" id="1_dplvp"]
+[ext_resource type="AudioStream" uid="uid://bgxwjvj0nt1ld" path="res://arte/som/music/harposa.mp3" id="2_0sh0w"]
+[ext_resource type="Texture2D" uid="uid://dt6bh1cifki8n" path="res://arte/sprites/SeaBG.png" id="2_6r73n"]
+[ext_resource type="FontFile" uid="uid://brprar8fgqyec" path="res://arte/TradeWinds-Regular.ttf" id="3_6r73n"]
+
+[node name="MainMenu" type="Control" unique_id=1251421436]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dplvp")
+
+[node name="Harposa" type="AudioStreamPlayer" parent="." unique_id=109326559]
+stream = ExtResource("2_0sh0w")
+volume_db = -5.0
+autoplay = true
+parameters/looping = true
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=23417616]
+modulate = Color(0, 0.7294118, 1, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_6r73n")
+stretch_mode = 1
+
+[node name="Label" type="Label" parent="." unique_id=1186694927]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -56.5
+offset_top = 16.0
+offset_right = 56.5
+offset_bottom = 40.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("3_6r73n")
+theme_override_font_sizes/font_size = 64
+text = "BOUNTYLESS"
+
+[node name="Button" type="Button" parent="." unique_id=748517487]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -23.5
+offset_top = -15.5
+offset_right = 23.5
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "PLAY"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

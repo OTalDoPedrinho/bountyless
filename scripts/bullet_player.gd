@@ -1,7 +1,7 @@
 class_name PlayerBullet
 extends CharacterBody2D
 
-@export var speed: int = 150
+@export var speed: int = 250
 var _owner: Tower
 var direction: Vector2 = Vector2.RIGHT
 var hit: bool = false
@@ -10,6 +10,12 @@ var start_pos: Vector2
 func _ready() -> void:
 	start_pos = global_position
 	rotation = direction.angle()
+	
+	$LaserShoot.play()
+	$LaserShoot.pitch_scale = randf_range(-.2,.01)
+	
+	await get_tree().create_timer(2.5).timeout
+	queue_free()
 
 func _process(_delta: float) -> void:
 	if is_instance_valid(_owner):
@@ -26,7 +32,7 @@ func _physics_process(_delta: float) -> void:
 		var collider = collision.get_collider()
 		
 		if collider != null:
-			if collider.is_in_group("enemies"):
+			if collider.is_in_group("enemies") and _owner!=null:
 				if not hit:
 					hit = true
 					collider.take_dmg(_owner.damage)
